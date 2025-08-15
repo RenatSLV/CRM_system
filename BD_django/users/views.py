@@ -27,7 +27,7 @@ class RequestPasswordResetView(APIView):
         try:
             user = User.objects.get(email=email)
         except User.DoesNotExist:
-            return Response({'error': 'Пользователь не найден'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
         
         code = str(random.randint(100000, 999999))
         PasswordResetCode.objects.create(
@@ -37,13 +37,21 @@ class RequestPasswordResetView(APIView):
             )
 
         send_mail(
-            "Восстановление пароля",
-            f"Ваш код для восстановления: {code}",
-            "coreCRMSystem@mail.com",
-            [email]
+            subject="🔐 Восстановление пароля — CoreCRM",
+            message=(
+                f"Здравствуйте, {user.full_name}!\n\n"
+                f"Вы запросили восстановление пароля для своей учетной записи в CoreCRM.\n\n"
+                f"Ваш код для восстановления: {code}\n\n"
+                f"⚠️ Код действителен в течение 10 минут.\n"
+                f"Если вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.\n\n"
+                f"С уважением,\n"
+                f"Команда CoreCRM"
+            ),
+            from_email="coreCRMSystem@mail.com",
+            recipient_list=[email]
         )
 
-        return Response({'message':'Код отправлен'})
+        return Response({'message':'Message sended'})
 
 
 class VerifyCodeView(APIView):
@@ -55,24 +63,44 @@ class VerifyCodeView(APIView):
             reset_code = PasswordResetCode.objects.filter(user=user, code=code).last()
 
             if not reset_code or reset_code.expires_at < now():
-                return Response({'error': 'Код недействителен'}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'error': 'Code invalid'}, status=status.HTTP_400_BAD_REQUEST)
             
-            return Response(({'message': 'Код верный'}))
+            return Response(({'message': 'Code valid'}))
         
         except User.DoesNotExist:
-            return Response({'error': "Пользователь не найден"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'error': "User not found"}, status=status.HTTP_404_NOT_FOUND)
         
 
 class ResetPasswordView(APIView):
     def post(self, request):
         email = request.data.get('email')
+        code = request.data.get('code')
         new_password = request.data.get('new_password')
-
 
         try:
             user = User.objects.get(email=email)
-            user.set_password(new_password)
-            user.save()
-            return Response({'message': "Пароль успешно изменён"})
         except User.DoesNotExist:
-            return Response({'error': 'Пароль успешно изменён'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        # Ищем код
+        try:
+            reset_code = PasswordResetCode.objects.get(user=user, code=code)
+        except PasswordResetCode.DoesNotExist:
+            return Response({'error': 'Invalid code'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Проверяем срок действия
+        if reset_code.expires_at < now():
+            return Response({'error': 'Code expired'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # проверка длтны пароля не меньше 6
+        if len(new_password)<6:
+            return Response({'error': "Password must contain 6 characters!!"})
+        
+        # Меняем пароль
+        user.set_password(new_password)
+        user.save()
+
+        # Удаляем код, чтобы нельзя было повторно использовать
+        reset_code.delete()
+
+        return Response({'message': "Password successfully changed"})
