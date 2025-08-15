@@ -2,6 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import Register from './page/Register'
+import Login from './page/Login';
+import Main from './page/Main';
+import PrivateRoute from './components/PrivateRoute';
+import RequestReset from './page/RequestReset';
+import VerifyCode from './page/VerifyCode';
+import ChangePassword from './page/ChangePassword';
 
 function App() {
 
@@ -9,10 +15,16 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path='/' element={ <Navigate to='/register' replace />}/>
           <Route path="/register" element={<Register />} />
-          {/* <Route path="/login" element={<LoginPage />} /> */}
-          
+          <Route path="/login" element={<Login />} />
+          <Route path="/request-reset" element={<RequestReset />} />
+          <Route path="/verify-code" element={<VerifyCode />} />
+          <Route path="/change-password" element={<ChangePassword />} />
+
+          {/* Все приватные маршруты — внутри PrivateRoute */}
+          <Route element={ <PrivateRoute />}>
+            <Route path='/' element={<Main />}/>
+          </Route>
         </Routes>
       </BrowserRouter>
     </>

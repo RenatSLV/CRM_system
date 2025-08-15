@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import CRM_reg from '../assets/Img/Crm_reg.svg';
 import atSign from '../assets/icon/Atsign@.png';
 import Role from '../assets/icon/Comedy.png'; 
-import Password from '../assets/icon/Password.png'; 
 import Profile from '../assets/icon/Profile.png'; 
 
-import InputField from '../components/imputField';
+import InputField from '../components/inputField';
+import PasswordInput from '../components/PasswordInput';
 import RoleSelect from '../components/RoleSelect';
 import Button from '../components/Button';
 
@@ -29,7 +30,7 @@ function Register() {
                     <InputField
                         label='Email'
                         width='56px'
-                        type='text'
+                        type='email'
                         placeholder='example@mail.ru'
                         icon={atSign}
                         value={email}
@@ -51,28 +52,29 @@ function Register() {
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
                     ></RoleSelect>
-                    <InputField
+                    <PasswordInput
                         label='Password'
                         width='82px'
-                        type='password'
-                        placeholder='***********'
-                        icon={Password}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                    ></InputField>
-                    <InputField
+                    ></PasswordInput>
+                    <PasswordInput
                         label='Repeat assword'
                         width='125px'
-                        type='password'
-                        placeholder='***********'
-                        icon={Password}
                         value={AuthPassword}
                         onChange={(e) => setAuthPassword(e.target.value)}
-                    ></InputField>
+                    ></PasswordInput>
+                    <p>I have an account <Link className='text-[#5727b855] hover:text-[#00000055]' to={'/login'}>Login</Link></p>
                     <Button
                         content='Register'
                         onClick={handleSubmit}
-                        className=''
+                        BgColor='#CAE7B9'
+                        width='238px'
+                        hight='49px'
+                        border_radius='10px'
+                        text_size='24px'
+                        text_bold='600'
+                        mb='17px'
                     ></Button>
                 </div>
             </div>
