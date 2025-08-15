@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { act } from 'react';
 
 
 // 1. Запрос к Django для отправки кода на email
@@ -77,7 +78,9 @@ const resetPasswordSlice = createSlice({
             })
             .addCase(requestReset.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
+                state.error = typeof action.payload === 'string'
+                    ? action.payload
+                    : action.payload?.error || 'Unknow error';
             })
 
             // Проверка кода
@@ -92,7 +95,9 @@ const resetPasswordSlice = createSlice({
             })
             .addCase(verifyCode.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
+                state.error = typeof action.payload === 'string'
+                    ? action.payload
+                    : action.payload?.error || 'Unknow error';
             })
 
             // Изменение пароля
@@ -108,7 +113,9 @@ const resetPasswordSlice = createSlice({
             })
             .addCase(changePassword.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
+                state.error = typeof action.payload === 'string'
+                    ? action.payload
+                    : action.payload?.error || 'Unknow error'
             });
     }
 })

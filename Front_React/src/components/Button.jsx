@@ -20,12 +20,17 @@ function Button({
     pb = 'none',
     margin = 'none',
     padding = 'none',
-    text_alight = 'center'
+    text_alight = 'center',
+    type = 'submit',
+    disabled = ''
+    
 
 }){
     return(
         <>
             <button 
+                type={type}
+                disabled={disabled}
                 style={{
                     width: width,
                     height: hight, 

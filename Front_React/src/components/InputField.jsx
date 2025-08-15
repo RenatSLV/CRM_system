@@ -5,7 +5,8 @@ function InputField({
     placeholder,
     icon,
     value,
-    onChange
+    onChange,
+    required = 'required'
 }){
     return(
         <>
@@ -23,7 +24,7 @@ function InputField({
                     placeholder={placeholder}
                     value={value}
                     onChange={onChange}
-                    required
+                    required={required}
                 />
 
                 {/* Иконка */}
