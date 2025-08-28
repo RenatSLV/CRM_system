@@ -8,6 +8,7 @@ import PrivateRoute from './components/PrivateRoute';
 import RequestReset from './page/RequestReset';
 import VerifyCode from './page/VerifyCode';
 import ChangePassword from './page/ChangePassword';
+import Profile from './page/Profile';
 
 function App() {
 
@@ -24,6 +25,7 @@ function App() {
           {/* Все приватные маршруты — внутри PrivateRoute */}
           <Route element={ <PrivateRoute />}>
             <Route path='/' element={<Main />}/>
+            <Route path='/profile' element={<Profile />}/>
           </Route>
         </Routes>
       </BrowserRouter>

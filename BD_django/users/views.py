@@ -15,9 +15,16 @@ class RegisterView(APIView):
 
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
+        
+        if User.objects.filter(email=request.data.get('email')).exists():
+            return Response(
+                {"email": "A user with this email already exists"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
+        print(serializer.errors)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 

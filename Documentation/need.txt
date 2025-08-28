@@ -1,0 +1,5 @@
+##############
+### GOOGLE ###
+##############
+name app: CRM_systemDjango
+password: xski kkcj xczm psic

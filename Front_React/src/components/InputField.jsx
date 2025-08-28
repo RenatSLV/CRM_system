@@ -6,7 +6,8 @@ function InputField({
     icon,
     value,
     onChange,
-    required = 'required'
+    required = 'required',
+    onBlur
 }){
     return(
         <>
@@ -25,6 +26,7 @@ function InputField({
                     value={value}
                     onChange={onChange}
                     required={required}
+                    onBlur={onBlur}
                 />
 
                 {/* Иконка */}
