@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import './i18n/i18n.js';
 import Register from './page/Register'
 import Login from './page/Login';
 import Main from './page/Main';

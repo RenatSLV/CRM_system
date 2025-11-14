@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import Password from '../assets/icon/Password.png'; 
 import Open_Lock from '../assets/icon/Open_Lock.png'; 
@@ -9,6 +10,7 @@ function PasswordInput({
     value,
     onChange
 }){
+    const { t } = useTranslation();
     const [showPassword, setShowPassword] = useState(false);
     return(
         <>
@@ -22,11 +24,10 @@ function PasswordInput({
                 {/* Инпут */}
                 <input
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="Enter password"
+                    placeholder={t('Enter password')}
                     className="w-full h-[48px] rounded-lg bg-[#f4f4f4] text-[14px] focus:outline-none z-0 pl-[18px]"
                     value={value}
                     onChange={onChange}
-                    required
                 />
 
                 {/* Иконка */}

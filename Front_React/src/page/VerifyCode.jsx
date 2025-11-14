@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { verifyCode } from '../app/slices/resetPasswordSlice';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import Button from '../components/Button';
 import InputField from '../components/inputField';
@@ -9,11 +10,13 @@ import Error from '../components/Error';
 import TopRight from '../assets/Img/TopRight.png';
 import TopLeft from '../assets/Img/TopLeft.png';
 import ButtonLeft from '../assets/Img/ButtonLeft.png';
+import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
 
 import atSign from '../assets/icon/Atsign@.png';
 import CRM_reg from '../assets/Img/Crm_reg.svg';  
 
 export default function VerifyCode() {
+    const { t } = useTranslation();
     const [code, setCode] = useState('');
     const [errorCode, setErrorCode] = useState('');
     const dispatch = useDispatch();
@@ -24,7 +27,7 @@ export default function VerifyCode() {
         e.preventDefault();
 
           if (!code.trim()) {
-            setErrorCode('Enter code!!');
+            setErrorCode(t('Enter code!!'));
             return;
           }
 
@@ -40,15 +43,18 @@ export default function VerifyCode() {
 
     return (
     <div className="w-full h-screen  bg-[#e9ecef]  flex flex-row justify-center items-center">
+      <div className='absolute top-0 right-0 z-50 mt-2 mr-2'>
+        <LanguageSwitcher></LanguageSwitcher>
+      </div>
       <img src={TopRight} className='absolute w-[450px] top-0 right-0' alt="" />
       <img src={TopLeft} className='absolute w-[500px] top-[-30px] left-0' alt="" />
       <img src={ButtonLeft} className='absolute w-[900px] h-[125px] bottom-0 left-0' alt="" />
       <img src={CRM_reg} alt="Register" className='w-[800px] h-[500px] ml-[-300px]' />
       <div className='w-[568px] bg-[#FFFFFF] flex flex-col justify-center items-center rounded-[25px] z-10'>
-        <h2 className='text-[32px] font-medium mt-[29px] mb-[9px]'>Check code</h2>
+        <h2 className='text-[32px] font-medium mt-[29px] mb-[9px]'>{t("Check code")}</h2>
         <form action="">
           <InputField
-            label='Code'
+            label={t('Code')}
             width='56px'
             type='text'
             placeholder='123456'
@@ -59,7 +65,7 @@ export default function VerifyCode() {
           ></InputField>
           <div className='flex items-center justify-center gap-4'>
             <Button
-              content='Check'
+              content={t('Check')}
               onClick={handleSubmit}
               BgColor='#CAE7B9'
               width='238px'
@@ -71,7 +77,7 @@ export default function VerifyCode() {
               type='submit'
               disabled={loading}
             ></Button>
-            {loading && <p style={{paddingBottom: '20px'}}>Loading...</p>}
+            {loading && <p style={{paddingBottom: '20px'}}>{t("Loading...")}</p>}
           </div>
         </form>
         <div className='flex flex-wrap gap-2 items-center justify-center py-2'>

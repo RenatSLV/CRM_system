@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { registerUser } from '../app/slices/registerSlice';
+import { useTranslation } from 'react-i18next';
 
 import CRM_reg from '../assets/Img/Crm_reg.svg';
 import atSign from '../assets/icon/Atsign@.png';
@@ -17,8 +18,10 @@ import RoleSelect from '../components/RoleSelect';
 import Button from '../components/Button';
 import Error from '../components/Error';
 import validateEmail from '../components/validateEmail';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 function Register() {
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const { loading, error, success } = useSelector((state) => state.auth);
@@ -40,14 +43,14 @@ function Register() {
         e.preventDefault();
 
         const newErrors = {};
-        if (!email.trim()) newErrors.email = "Enter Email!!";
-        if (!full_name.trim()) newErrors.full_name = "Enter Full name!!";
-        if (!role.trim()) newErrors.role = "Choose role!!";
-        if (!password.trim()) newErrors.password = "Enter password!!";
-        if (password.length < 6) newErrors.password = "Password must contain 6 char";
-        if (!AuthPassword.trim()) newErrors.AuthPassword = "Enter repeat password!!";
+        if (!email.trim()) newErrors.email = t('Enter Email!!');
+        if (!full_name.trim()) newErrors.full_name = t("Enter Full name!!");
+        if (!role.trim()) newErrors.role = t("Choose role!!");
+        if (!password.trim()) newErrors.password = t("Enter password!!");
+        if (password.length < 6) newErrors.password = t("Password must contain 6 characters!!");
+        if (!AuthPassword.trim()) newErrors.AuthPassword = t("Enter repeat password!!");
         if (password && AuthPassword && password !== AuthPassword) {
-            newErrors.AuthPassword = "Passwords don't match!";
+            newErrors.AuthPassword = t("Passwords don't match!!");
         }
 
         setEmailError(newErrors.email || "");
@@ -96,17 +99,20 @@ function Register() {
 
     return (
         <div className="w-full h-screen bg-[#e9ecef] flex flex-row justify-center items-center">
+            <div className='absolute top-0 right-0 z-50 mt-2 mr-2'>
+                    <LanguageSwitcher></LanguageSwitcher>
+            </div>
             <img src={TopRight} className='absolute w-[450px] top-0 right-0' alt="" />
             <img src={TopLeft} className='absolute w-[500px] top-[-30px] left-0' alt="" />
             <img src={ButtonLeft} className='absolute w-[900px] h-[125px] bottom-0 left-0' alt="" />
             <img src={CRM_reg} alt="Register" className='w-[800px] h-[500px] ml-[-300px]' />
             <div className='w-[568px] bg-[#FFFFFF] flex flex-col justify-center items-center rounded-[25px] z-10'>
-                <h2 className='text-[32px] font-medium mt-[29px] mb-[9px]'>Registration</h2>
+                <h2 className='text-[32px] font-medium mt-[29px] mb-[9px]'>{t("Registration")}</h2>
                 <form action="" method="post" onSubmit={handleSubmit} className='flex flex-col items-center'>
                     <InputField
-                        label='Email'
+                        label={t('Email')}
                         width='56px'
-                        type='email'
+                        type='text'
                         placeholder='example@mail.ru'
                         icon={atSign}
                         value={email}
@@ -117,17 +123,17 @@ function Register() {
                         }}
                         onBlur={() => {
                             if (!validateEmail(email)){
-                                setEmailError('Enter corect Email');
+                                setEmailError(t('Enter corect Email'));
                             } else {
                                 setEmailError(null);
                             }
                         }}
                     />
                     <InputField
-                        label='Full name'
-                        width='80px'
+                        label={t('Full name')}
+                        width='120px'
                         type='text'
-                        placeholder='Stiven'
+                        placeholder={t('Stiven')}
                         icon={Profile}
                         value={full_name}
                         onChange={(e) => {
@@ -136,7 +142,7 @@ function Register() {
                         }}
                     />
                     <RoleSelect
-                        label='Role'
+                        label={t('Role')}
                         width='56px'
                         icon={Role}
                         value={role}
@@ -146,7 +152,7 @@ function Register() {
                         }}
                     />
                     <PasswordInput
-                        label='Password'
+                        label={t('Password')}
                         width='82px'
                         value={password}
                         onChange={(e) => {
@@ -155,8 +161,8 @@ function Register() {
                         }}
                     />
                     <PasswordInput
-                        label='Repeat password'
-                        width='125px'
+                        label={t('Repeat password')}
+                        width='145px'
                         value={AuthPassword}
                         onChange={(e) => {
                             setAuthPassword(e.target.value);
@@ -164,16 +170,16 @@ function Register() {
                         }}
                     />
                     <p>
-                        I have an account{' '}
+                        {t('I have an account')}{' '}
                         <Link className='text-[#5727b855] hover:text-[#00000055]' to={'/login'}>
-                            Login
+                            {t('Login')}
                         </Link>
                     </p>
                     <Button
-                        content={loading ? 'Loading...' : 'Register'}
-                        type='subit'
+                        content={loading ? t('Loading...') : t('Register')}
+                        type='submit'
                         BgColor='#CAE7B9'
-                        width='238px'
+                        width='300px'
                         hight='49px'
                         border_radius='10px'
                         text_size='24px'

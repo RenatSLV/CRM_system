@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function RoleSelect({
     label,
@@ -7,6 +8,7 @@ function RoleSelect({
     value,
     onChange
 }) {
+  const { t } = useTranslation();
    const [role, setRole] = useState(value || "");
 
    const handleChange = (event) => {
@@ -32,11 +34,10 @@ function RoleSelect({
         value={role}
         onChange={handleChange}
         className="w-full h-[48px] rounded-lg bg-[#f4f4f4] text-[14px] focus:outline-none z-0 pl-[18px] appearance-none"
-        required
       >
-        <option value="">Select</option>
-        <option value="admin">Admin</option>
-        <option value="manager">Manager</option>
+        <option value="">{t('Select')}</option>
+        <option value="admin">{t("Admin")}</option>
+        <option value="manager">{t("Manager")}</option>
       </select>
 
       {/* Просто для проверки */}

@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
-import { act } from 'react';
+import axios from 'axios'
 
 
 // 1. Запрос к Django для отправки кода на email
