@@ -8,7 +8,7 @@ from .models import User
 
 class UserAdmin(BaseUserAdmin):
     ordering = ['id']
-    list_display =  ['email', 'full_name', 'role', 'is_staff']
+    list_display =  ['avatar', 'email', 'full_name', 'role', 'phone_number', 'is_active', 'position', 'date_joined', 'last_login_ip', 'is_staff']
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
         ('Личная информация', {'fields': ('full_name',)}),
