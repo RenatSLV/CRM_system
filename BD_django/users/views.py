@@ -72,7 +72,7 @@ class VerifyCodeView(APIView):
             if not reset_code or reset_code.expires_at < now():
                 return Response({'error': 'Code invalid'}, status=status.HTTP_400_BAD_REQUEST)
             
-            return Response(({'message': 'Code valid'}))
+            return Response({'message': 'Code valid'})
         
         except User.DoesNotExist:
             return Response({'error': "User not found"}, status=status.HTTP_404_NOT_FOUND)
@@ -111,3 +111,4 @@ class ResetPasswordView(APIView):
         reset_code.delete()
 
         return Response({'message': "Password successfully changed"})
+    
