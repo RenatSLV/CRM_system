@@ -3,8 +3,10 @@ from django.urls import path, include
 from CRM_app.views import MeView 
 from django.conf import settings
 from django.conf.urls.static import static
+import CRM_app.urls
 
 urlpatterns = [
+    path('', include('CRM_app.urls')),
     path('admin/', admin.site.urls),
     path('api/users/', include('users.urls')),
     path('api/user/me/', MeView.as_view(), name='user-me'),  
