@@ -105,9 +105,9 @@ function Login(){
                         ></Button>
                     </form>
                     <div className='flex flex-wrap gap-2 items-center justify-center py-2'>
-                        <Error value={emailError}></Error>
-                        <Error value={passwordError}></Error>
-                        <Error value={error}></Error>
+                        <Error value={t(emailError)}></Error>
+                        <Error value={t(passwordError)}></Error>
+                        <Error value={t(error)}></Error>
                     </div>
                 </div>
             </div>

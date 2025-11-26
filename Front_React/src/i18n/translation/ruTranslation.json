@@ -32,6 +32,8 @@
     "Code": "Код",
     "Check": "Проверить",
     "Change password": "Смена пароля",
+    "No active account found with the given credentials": "Не найдено активной учетной записи с указанными учетными данными",
+    "Incorrect password or email!!": "Неверный пароль или адрес электронной почты!!",
     "": ""
 
 }

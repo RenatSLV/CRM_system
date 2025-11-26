@@ -32,6 +32,8 @@
     "Code": "Code",
     "Check": "Check",
     "Change password": "Change password",
+    "No active account found with the given credentials": "No active account found with the given credentials",
+    "Incorrect password or email!!": "Incorrect password or email!!",
     "": ""
 
 }
