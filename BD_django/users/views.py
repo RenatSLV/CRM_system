@@ -9,6 +9,51 @@ from rest_framework import status
 from .serializers import RegisterSerializer
 from rest_framework.permissions import AllowAny
 from users.models import User, PasswordResetCode
+from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        # Добавляем кастомные поля в payload
+        token['email'] = user.email
+        token['full_name'] = user.full_name
+        token['role'] = user.role
+        return token
+
+class CustomTokenObtainPairView(TokenObtainPairView):
+    serializer_class = CustomTokenObtainPairSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        user = serializer.user  # ← вот так правильно
+
+        # Обновляем IP
+        ip = self.get_client_ip(request)
+        user.last_login_ip = ip
+
+        # Отмечаем что пользователь входил впервые
+        if not user.first_login_done:
+            user.first_login_done = True
+
+        # Активируем пользователя (если хочешь)
+        if not user.is_active:
+            user.is_active = True
+
+        user.save()
+
+        # Возвращаем токены
+        return Response(serializer.validated_data, status=status.HTTP_200_OK)
+
+    def get_client_ip(self, request):
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            return x_forwarded_for.split(',')[0]
+        return request.META.get('REMOTE_ADDR')
+
 
 class RegisterView(APIView):
     permission_classes = [AllowAny]
