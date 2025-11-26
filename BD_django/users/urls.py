@@ -1,14 +1,11 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenBlacklistView
-from users.views import RegisterView, ResetPasswordView, RequestPasswordResetView, VerifyCodeView
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+from users.views import RegisterView, ResetPasswordView, RequestPasswordResetView, VerifyCodeView, CustomTokenObtainPairView
+from rest_framework_simplejwt.views import TokenRefreshView
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
-    path('login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('login/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/token/blacklist/', TokenBlacklistView.as_view(), name='token_blacklist'),
     
