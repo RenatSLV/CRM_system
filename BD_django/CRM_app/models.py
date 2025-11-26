@@ -61,6 +61,7 @@ class Task(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default='medium')
+    is_completed = models.BooleanField(default=False)
     completed_at = models.DateTimeField(null=True, blank=True)
     
     def __str__(self):
