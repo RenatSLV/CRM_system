@@ -1,20 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import api from "../api.js";
 
+// ========================
+// Получение данных пользователя
+// ========================
 export const fetchUser = createAsyncThunk(
   'user/fetchUser',
   async (_, { rejectWithValue }) => {
     try {
-      // Берём токен из localStorage напрямую
-      const token = localStorage.getItem('access');
-      if (!token) {
-        return rejectWithValue('Нет access токена');
-      }
-
-      const res = await axios.get('http://127.0.0.1:8000/api/user/me/', {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-
+      const res = await api.get('user/me/');
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || 'Ошибка при получении пользователя');
@@ -22,6 +16,24 @@ export const fetchUser = createAsyncThunk(
   }
 );
 
+
+// ========================
+// Обновление профиля пользователя
+// formData — объект FormData с полями full_name, phone_number, position, avatar
+// ========================
+export const updateUser = createAsyncThunk(
+  'user/updateUser',
+  async (formData, { rejectWithValue }) => {
+    try {
+      const res = await api.patch('user/me/', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || 'Ошибка при обновлении пользователя');
+    }
+  }
+);
 
 const userSlice = createSlice({
   name: 'user',
@@ -31,14 +43,16 @@ const userSlice = createSlice({
     error: null,
   },
   reducers: {
+    // Локальное обновление аватара без запроса на сервер
     setAvatar: (state, action) => {
       if (state.data) {
-        state.data.avatar = action.payload; // обновление аватара локально
+        state.data.avatar = action.payload;
       }
     }
   },
   extraReducers: (builder) => {
     builder
+      // fetchUser
       .addCase(fetchUser.pending, (state) => {
         state.status = 'loading';
       })
@@ -47,6 +61,19 @@ const userSlice = createSlice({
         state.data = action.payload;
       })
       .addCase(fetchUser.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload;
+      })
+
+      // updateUser
+      .addCase(updateUser.pending, (state) => {
+        state.status = 'loading';
+      })
+      .addCase(updateUser.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.data = action.payload;
+      })
+      .addCase(updateUser.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.payload;
       });

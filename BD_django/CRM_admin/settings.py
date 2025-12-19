@@ -1,6 +1,7 @@
 from pathlib import Path
 from decouple import config
 from datetime import timedelta
+from mongoengine import connect
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -28,13 +29,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "drf_yasg",
     'corsheaders',
+    'chat',
+    'users.apps.UsersConfig',
+    "drf_yasg",
     'CRM_app',
     'rest_framework',
     'rest_framework_simplejwt',
-    'users',
     'rest_framework_simplejwt.token_blacklist',
+    'channels',
 ]
 
 MIDDLEWARE = [
@@ -145,7 +148,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 ##################
 ### CORSHEADER ###
 ##################
-CORS_ALLOW_CREDENTIALS = True
+# CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
@@ -160,7 +163,8 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.AllowAny',
-    ]
+    ],
+    'DATETIME_FORMAT': "%d.%m.%Y",
 }
 
 ##################
@@ -183,3 +187,19 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'rrakimzhanov@gmail.com'
 EMAIL_HOST_PASSWORD = 'xski kkcj xczm psic'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+###############
+### MONGODB ###
+###############
+
+
+ASGI_APPLICATION = "CRM_admin.asgi.application"
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("127.0.0.1", 6379)],
+        },
+    },
+}

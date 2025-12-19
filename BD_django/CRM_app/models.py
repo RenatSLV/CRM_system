@@ -1,12 +1,14 @@
 from django.db import models
 from users.models import User
+from mongoengine import Document, StringField, DateTimeField, ReferenceField, ListField, URLField
 from time import timezone
+import datetime
 
 class Client(models.Model):
     STATUS_CHOICES = (
-        ('potential', 'Поненциальный'),
-        ('active', 'Активный'),
-        ('left', 'Ушёл'),
+        ('potential', 'Potential'),
+        ('active', 'Active'),
+        ('left', 'Left'),
     )
 
     full_name = models.CharField(max_length=255)
@@ -21,11 +23,11 @@ class Client(models.Model):
     source = models.CharField(
     max_length=50,
     choices=[
-        ('website', 'Сайт'),
-        ('referral', 'Рекомендация'),
-        ('cold_call', 'Холодный звонок'),
-        ('ad', 'Реклама'),
-        ('other', 'Другое'),
+        ('website', 'Website'),
+        ('referral', 'Referral'),
+        ('cold_call', 'Cold call'),
+        ('ad', 'Ad'),
+        ('other', 'Other'),
     ],
     default='other',
     help_text="Откуда пришёл клиент"
@@ -40,14 +42,14 @@ class Client(models.Model):
 
 class Task(models.Model):
     STATUS_CHOICES = (
-        ('pending', 'Ожидает'),
-        ('completed', 'Выполнено'),
-        ('overdue', 'Просрочено'),
+        ('pending', 'Pending'),
+        ('completed', 'Completed'),
+        ('overdue', 'Overdue'),
     )
     PRIORITY_CHOICES = (
-    ('low', 'Низкий'),
-    ('medium', 'Средний'),
-    ('high', 'Высокий'),
+    ('low', 'Low'),
+    ('medium', 'Medium'),
+    ('high', 'High'),
     )
 
     title = models.CharField(max_length=255)
@@ -75,10 +77,10 @@ class Task(models.Model):
 
 class Note(models.Model):
     NOTE_TYPE_CHOICES = (
-        ('call', 'Звонок'),
-        ('meeting', 'Встреча'),
-        ('email', 'Письмо'),
-        ('other', 'Другое'),
+        ('call', 'Call'),
+        ('meeting', 'Meeting'),
+        ('email', 'Email'),
+        ('other', 'Other'),
     )
     
     client = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='notes')
@@ -94,10 +96,10 @@ class Note(models.Model):
 
 class Deal(models.Model):
     STATUS_CHOICES = (
-        ('new', 'Новая'),
-        ('in_progress', 'В работе'),
-        ('completed', 'Завершена'),
-        ('cancelled', 'Отменена'),
+        ('new', 'New'),
+        ('in_progress', 'In progress'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
     )
 
     title = models.CharField(max_length=255)
@@ -123,6 +125,8 @@ class ActivityLog(models.Model):
     timestamp = models.DateTimeField(auto_now_add=True)
     related_client = models.ForeignKey(Client, on_delete=models.SET_NULL, null=True, blank=True)
     related_task = models.ForeignKey(Task, on_delete=models.SET_NULL, null=True, blank=True)
+    related_deal = models.ForeignKey(Deal, on_delete=models.SET_NULL, null=True, blank=True)
+    related_note = models.ForeignKey(Note, on_delete=models.SET_NULL, null=True, blank=True)
     
     def __str__(self):
         return f'{self.user} - {self.action}'
@@ -135,3 +139,12 @@ class Team(models.Model):
     def count_members(self):
         count = self.members.count()
         return f'There are {count} manager in the team'
+    
+class Message(Document):
+    sender_id = StringField(required=True)
+    receiver_id = StringField(required=True)
+
+    text = StringField()
+    files = ListField(URLField())
+    created_at = DateTimeField(default=datetime.datetime.utcnow)
+    read = StringField(default="false")

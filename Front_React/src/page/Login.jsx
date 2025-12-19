@@ -11,7 +11,7 @@ import TopRight from '../assets/Img/TopRight.png';
 import TopLeft from '../assets/Img/TopLeft.png';
 import ButtonLeft from '../assets/Img/ButtonLeft.png';
 
-import InputField from '../components/inputField';
+import InputField from '../components/InputField.jsx';
 import PasswordInput from '../components/PasswordInput';
 import Button from '../components/Button';
 import Error from '../components/Error';

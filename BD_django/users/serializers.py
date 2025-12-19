@@ -41,7 +41,6 @@ class UserUpdateSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'full_name',
-            'email',
             'phone_number',
             'avatar',
             'position'

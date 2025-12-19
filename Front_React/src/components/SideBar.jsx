@@ -1,13 +1,6 @@
-import coreCRM from '../assets/Img/coreCRM.png';
-import Customer from '../assets/icon/Customer.png';
-import Customer_w from '../assets/icon/Customer_w.png';
-import Task from '../assets/icon/Task.png';
-import Task_w from '../assets/icon/Task_w.png';
-import Deal from '../assets/icon/Deal.png';
-import Deal_w from '../assets/icon/Deal_w.png';
-import Logout from '../assets/icon/logout.png';
-import logout_w from '../assets/icon/logout_w.png';
-import DefaultAvatar from '../assets/img/default-avatar.png';
+import coreCRM from '../assets/Img/coreCRM.svg';
+
+import { LayoutDashboard, Users, SquareCheckBig, Handshake, Notebook, MessageCircle, CircleUser, LogOut } from 'lucide-react';
 
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
@@ -15,9 +8,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchUser } from '../app/slices/userSlice';
 import { LogoutUser } from '../app/slices/LogoutSlice';
 
+import { useTranslation } from 'react-i18next';
+
 function SideBar() {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { data: user } = useSelector((state) => state.user);
+  const { data: user, status } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -28,94 +24,78 @@ function SideBar() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      dispatch(fetchUser(token));
+    if (status === 'idle') {
+      dispatch(fetchUser());
     }
-  }, [dispatch]);
-
-  const avatar = user?.avatar || DefaultAvatar;
+  }, [dispatch, status]);
 
   const menuItems = [
-    { to: '/', icon: Customer, iconHover: Customer_w, label: 'Clients' },
-    { to: '/tasks', icon: Task, iconHover: Task_w, label: 'Tasks' },
-    { to: '/deals', icon: Deal, iconHover: Deal_w, label: 'Deals' }
+    { to: '/', icon: LayoutDashboard, label: t('The Control panel') },
+    { to: '/clients', icon: Users, label: t('Clients') },
+    { to: '/tasks', icon: SquareCheckBig, label: t('Tasks') },
+    { to: '/deals', icon: Handshake, label: t('Deals') },
+    { to: '/notes', icon: Notebook, label: t('Notes') },
+    // { to: '/chat', icon: MessageCircle, label: t('Chat') },
+    { to: '/profile', icon: CircleUser, label: t('Profile') },
   ];
 
+
   return (
-    <div className="w-[220px] h-[100vh] bg-white shadow-lg flex flex-col justify-between items-center py-6">
+    <div className="fixed w-[300px] h-[100vh] bg-[#182232] shadow-lg flex flex-col items-start p-3">
       {/* Logo */}
       <div className="flex flex-col items-center">
-        <img className="w-[160px]" src={coreCRM} alt="coreCRM" />
+        <img className="w-[200px]" src={coreCRM} alt="coreCRM" />
       </div>
 
       {/* User Info */}
-      <div className="flex flex-col items-center mb-6">
-        <img
-          src={avatar}
-          alt="User avatar"
-          className="w-16 h-16 rounded-full border-2 border-gray-300 shadow-md object-cover mb-2"
-        />
-        <p className="text-gray-800 font-medium">{user?.full_name || 'Guest'}</p>
-        <span className="text-xs text-gray-500">
-          {user?.role === 'admin' ? 'Administrator' : 'Manager'}
-        </span>
-      </div>
+      {user?.avatar && (
+        <div className="flex items-center my-6">
+          <img
+            src={`http://127.0.0.1:8000${user.avatar}`}
+            alt="User avatar"
+            className="w-12 h-12 rounded-full"
+          />
+          <div className='ml-5'>
+            <p className="text-white text-[14px]">{user?.full_name}</p>
+            <span className="text-[14px] text-white">
+              {user?.role}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Navigation */}
-      <div className="flex flex-col gap-4">
-        {menuItems.map((item, index) => (
-          <Link
-            key={index}
-            to={item.to}
-            className={`group relative flex justify-center items-center p-3 rounded-xl transition-all duration-200 
-              ${location.pathname === item.to ? 'bg-blue-100' : 'bg-gray-100 hover:bg-gray-200'}`}
-          >
-            <div className="relative w-8 h-8">
-              <img
-                className={`absolute inset-0 w-full h-full transition-opacity duration-200 ${
-                  location.pathname === item.to ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'
-                }`}
-                src={item.icon}
-                alt={item.label}
-              />
-              <img
-                className={`absolute inset-0 w-full h-full transition-opacity duration-200 ${
-                  location.pathname === item.to ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                }`}
-                src={item.iconHover}
-                alt={`${item.label} Hover`}
-              />
-            </div>
-            <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 text-xs bg-gray-800 text-white px-2 py-1 rounded hidden group-hover:block">
-              {item.label}
-            </span>
-          </Link>
-        ))}
+      <div className="flex w-full flex-col gap-4">
+        {menuItems.map((item, index) => {
+          const Icon = item.icon;
+          const isActive = location.pathname === item.to;
+
+          return (
+            <Link key={index} to={item.to}>
+              <div
+                className={`flex gap-6 p-3 rounded-[15px] transition-all
+                  ${isActive 
+                    ? 'bg-gradient-to-r from-[hsla(223,97%,55%,1)] to-[hsla(274,96%,53%,1)] text-white' 
+                    : 'text-[#A6ACB5] hover:bg-[#364153]'
+                  }
+                `}
+              >
+                <Icon />
+                <span>{item.label}</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
+
       {/* Logout */}
-      <div className="mb-4">
-        <button
-          className="group relative flex justify-center items-center p-3 bg-gray-100 rounded-xl hover:bg-red-100 transition-all duration-200"
-          onClick={handleLogout}
-        >
-          <div className="relative w-8 h-8">
-            <img
-              className="absolute inset-0 w-full h-full transition-opacity duration-200 group-hover:opacity-0"
-              src={Logout}
-              alt="Logout"
-            />
-            <img
-              className="absolute inset-0 w-full h-full transition-opacity duration-200 opacity-0 group-hover:opacity-100"
-              src={logout_w}
-              alt="Logout Hover"
-            />
-          </div>
-          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 text-xs bg-gray-800 text-white px-2 py-1 rounded hidden group-hover:block">
-            Logout
-          </span>
-        </button>
+      <div 
+        className='flex gap-3 p-3 w-[200px] text-[#A6ACB5] hover:bg-[#364153] rounded-[15px] mt-20'
+        onClick={handleLogout}
+      >
+        <LogOut></LogOut>
+        <span>{t('Log out')}</span>
       </div>
     </div>
   );

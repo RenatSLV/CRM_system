@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import 'react-phone-input-2/lib/style.css';
 import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import './i18n/i18n.js';
 import Register from './page/Register'
@@ -10,6 +11,11 @@ import RequestReset from './page/RequestReset';
 import VerifyCode from './page/VerifyCode';
 import ChangePassword from './page/ChangePassword';
 import Profile from './page/Profile';
+import Clients from './page/Clients.jsx'
+import Tasks from './page/Tasks.jsx'
+import Deals from './page/Deals.jsx'
+import Notes from './page/Notes.jsx'
+import Chat from './page/Chat.jsx';
 
 function App() {
 
@@ -27,6 +33,12 @@ function App() {
           <Route element={ <PrivateRoute />}>
             <Route path='/' element={<Main />}/>
             <Route path='/profile' element={<Profile />}/>
+            <Route path='/clients' element={<Clients />}/>
+            <Route path='/tasks' element={<Tasks />}/>
+            <Route path='/deals' element={<Deals />}/>
+            <Route path='/notes' element={<Notes />}/>
+            <Route path='/chat' element={<Chat />}/>
+            <Route path='/chat/:userId?' element={<Chat />}/>
           </Route>
         </Routes>
       </BrowserRouter>
